@@ -1,0 +1,3 @@
+[submodule "psshd"]
+	path = psshd
+	url = https://github.com/pseudobsd/core.git

@@ -1,0 +1,7 @@
+command=pkg
+implementation=pseudobsd-pkg
+version=0.2.0
+upstream=https://github.com/pseudobsd/pkg.git
+license=MIT OR Apache-2.0
+coverage=not measured
+gaps=install from a package file only; no repositories

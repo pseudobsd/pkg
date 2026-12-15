@@ -1,0 +1,9 @@
+{
+  "name": "pseudobsd-pkg",
+  "version": "0.2.0",
+  "comment": "The PseudoBSD package tool",
+  "desc": "pkg installs, shows, lists and removes packages in the FreeBSD pkg(8) file format. The binary is named pseudobsd-pkg; the pkg command is an alias installed by the package.",
+  "maintainer": "maintainers@pseudobsd.invalid",
+  "www": "https://github.com/pseudobsd/pkg.git",
+  "licenses": ["MIT", "Apache-2.0"]
+}

@@ -1,0 +1,45 @@
+[package]
+name = "pseudobsd-pkg"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.100"
+description = "pkg, the package tool for PseudoBSD: builds and installs FreeBSD pkg(8)-format package files"
+license = "MIT OR Apache-2.0"
+authors = ["PseudoBSD contributors"]
+repository = "https://github.com/pseudobsd/pkg.git"
+
+[lib]
+name = "pseudobsd_pkg"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pseudobsd-pkg"
+path = "src/main.rs"
+
+[lints.rust]
+# The PS5 target's vendor; host toolchains do not list it, so clippy -D warnings would fail.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_vendor, values("sie"))'] }
+
+[features]
+# Force the PS5 ABI (PseudoBSD:1:amd64) on a host build. The PS5 target (target_vendor = "sie")
+# gets it with no feature (psshd #152.3); the default elsewhere is FreeBSD:14:amd64.
+ps5 = []
+
+[dependencies]
+ruzstd = "0.9.1"
+sha2 = "0.11.3"
+tar = { version = "0.4.46", default-features = false }
+serde_json = "1.0.157"
+
+# Linked into the PS5 build only: psshd's src/platform/ brings the std runtime glue (psshd
+# #108.4 package kit, psshd/tools/package-kit/README.md). Cargo still reads this manifest for
+# every target, so host builds need the psshd submodule and its vendor/ checked out.
+[target.'cfg(target_vendor = "sie")'.dependencies]
+psshd = { path = "psshd" }
+
+# Copied from psshd's Cargo.toml: a dependency's profile does not apply to the crate using it.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
